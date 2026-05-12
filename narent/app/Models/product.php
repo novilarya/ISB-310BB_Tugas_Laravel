@@ -8,14 +8,14 @@ class product extends Model
 {
     protected $table = 'products';
     protected $primaryKey = 'product_id';
-    public $timestamps = false;
-    protected $fill_able = [
-        'product_id',
+    public $timestamps = true;
+    protected $fillable = [
         'category_id',
         'brand_id',
         'product_name',
         'product_price',
-        'product_stock'
+        'product_stock',
+        'product_image',
     ];
 
     public function category()
