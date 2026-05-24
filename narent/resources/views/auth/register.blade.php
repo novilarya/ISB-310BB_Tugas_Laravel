@@ -39,10 +39,19 @@
                 placeholder="Ulangi password" required>
         </div>
 
+        <div class="mb-3">
+            <div class="g-recaptcha" data-sitekey="{{ env('RECAPTCHA_SITE_KEY') }}"></div>
+            @error('g-recaptcha-response')
+                <small class="text-danger">{{ $message }}</small>
+            @enderror
+        </div>
+
         <button type="submit" class="btn btn-warning w-100 fw-semibold">
             <i class="bi bi-person-plus me-2"></i>Daftar Sekarang
         </button>
     </form>
+
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
     <div class="text-center mt-4">
         <p class="text-white-50 small mb-0">Sudah punya akun?
